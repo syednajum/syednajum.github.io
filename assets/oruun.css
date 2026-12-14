@@ -118,3 +118,97 @@
     margin: 10px auto;
   }
 }
+.imprint-foot {
+  grid-area: foot;
+  width: 100%;
+}
+
+.view-imprint h1 {
+  font-size: clamp(44px, 5.5vw, 82px);
+  overflow-wrap: normal;
+}
+
+.signal-nav {
+  gap: clamp(14px, 2vw, 28px);
+  padding: 13px 24px;
+}
+
+.sig-glyph {
+  width: 24px;
+  height: 24px;
+}
+
+.sig-label {
+  font-size: 8px;
+}
+
+@media (max-width: 1000px) {
+  .view-imprint {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 18px;
+  }
+
+  .view-imprint h1 {
+    font-size: clamp(40px, 5.2vw, 68px);
+  }
+}
+
+@media (max-width: 760px) {
+  .view-imprint {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portrait-orbit {
+    height: 360px;
+    min-height: 300px;
+    max-width: 370px;
+    margin: 10px auto;
+  }
+}
+/* ORUUN — restore the actual imprint composition */
+
+.view.view-imprint.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .95fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "copy portrait"
+        "foot foot";
+    align-items: center;
+    gap: 20px 35px;
+    width: 100%;
+}
+
+.view.view-imprint.active .imprint-copy {
+    grid-area: copy;
+    min-width: 0;
+}
+
+.view.view-imprint.active .portrait-orbit {
+    grid-area: portrait;
+    width: 100%;
+    max-width: 480px;
+    min-height: 0;
+    height: min(62vh, 540px);
+}
+
+.view.view-imprint.active .imprint-foot {
+    grid-area: foot;
+}
+
+@media (max-width: 760px) {
+    .view.view-imprint.active {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .view.view-imprint.active .portrait-orbit {
+        height: 360px;
+        min-height: 300px;
+        max-width: 370px;
+        margin: 15px auto;
+    }
+}
