@@ -21,3 +21,100 @@
 @media(max-width:760px){body{overflow:hidden}.topline{height:58px;padding:0 16px}.wordmark{font-size:8px}.wordmark-sub{font-size:6px}.status{font-size:6px;gap:6px}.cv-link{font-size:6px}.organism{height:100svh;min-height:0;padding:58px 0 98px;grid-template-columns:13px minmax(0,1fr) 13px}.axis{font-size:5px;gap:7px}.axis i{height:55px}.chamber-meta{padding:0 12px;height:27px;flex-basis:27px;font-size:6px}.view-stack{overflow-y:auto}.view{padding:24px 16px 20px}.view-imprint{display:flex;flex-direction:column;align-items:stretch;gap:8px}.imprint-copy{padding:10px 5px 0}.pretitle{font-size:6px}.view-imprint h1{font-size:clamp(44px,12.5vw,70px);margin:20px 0 12px}.designation{font-size:6px}.statement{font-size:11px;margin:18px 0}.coordinates{font-size:6px;gap:7px 12px;padding-top:10px}.portrait-orbit{height:43vh;min-height:270px;max-height:390px;width:min(100%,370px);margin:-5px auto 0}.portrait-holder{height:88%;width:auto;aspect-ratio:3/4}.orbit-label-a{top:5%;left:0}.orbit-label-b{bottom:6%;right:0}.reform-trigger{bottom:-2px}.imprint-foot{font-size:5px;gap:8px;margin-top:2px}.imprint-foot span:last-child{text-align:right}.signal-nav{bottom:18px;gap:clamp(7px,2vw,16px);padding:8px 12px;width:max-content;max-width:calc(100vw - 25px)}.nav-prompt,.nav-end{display:none}.signal{padding:2px 4px}.sig-glyph{width:18px;height:18px}.sig-label{font-size:5px}.system-footer{font-size:5px;bottom:4px;left:15px;right:15px}.system-footer span:nth-child(2){display:none}.view-heading{display:block;margin-bottom:25px}.view-heading h2{font-size:49px;margin:15px 0}.view-intro{font-size:10px}.work-space{display:block;padding-top:8px}.artifact{grid-template-columns:35px minmax(0,1fr) 59px 12px;padding:13px 4px}.artifact-name{font-size:11px}.artifact-no,.artifact-type{font-size:5px}.artifact-detail{min-height:350px;padding-top:16px}.detail-glyph{width:100px;top:32px}.artifact-detail h3{font-size:34px;margin:62px 0 12px}.detail-desc{font-size:10px}.detail-metrics{gap:16px}.detail-links{gap:14px}.view-bottom{font-size:5px;line-height:1.6}.substrate-map{height:420px;min-height:420px}.node-retrieval{left:14%;top:19%}.node-engineering{left:82%;top:20%}.node-learning{left:82%;top:76%}.node-automation{left:14%;top:76%}.substrate-node b{font-size:5px}.substrate-readout{top:49%;width:68%;}.substrate-readout h3{font-size:19px}.substrate-readout p{font-size:8px}.strata-axis{width:56px;font-size:5px}.stratum{margin-left:55px;grid-template-columns:1fr 29px;gap:5px 9px;padding:14px 0}.stratum-year{grid-column:1/-1}.stratum-mark{grid-column:2;grid-row:2;width:25px;height:25px}.stratum>div:nth-child(3){grid-column:1;grid-row:2}.stratum-layer{display:none}.stratum h3{font-size:12px}.stratum-place{font-size:6px}.stratum p:not(.stratum-place){font-size:9px}.transmit-core{min-height:55vh;padding:25px 4px}.transmit-core h2{font-size:67px}.transmit-intro{font-size:11px}.transmit-rings{width:75vw;right:-20%;top:10%}.transmit-links{gap:13px}.transmit-links a{font-size:6px}}
 @media(max-width:390px){.status-code{display:none}.cv-link{letter-spacing:.06em}.view-imprint h1{font-size:44px}.portrait-orbit{height:38vh}.signal-nav{gap:5px;padding:7px 8px}.sig-label{font-size:4.5px}.coordinates{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* ORUUN — spatial composition correction */
+
+.organism {
+  width: 100%;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+}
+
+.chamber,
+.view-stack,
+.view {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.view-stack {
+  overflow-x: hidden;
+}
+
+.view-imprint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "copy portrait"
+    "foot foot";
+  align-items: center;
+  gap: 20px 35px;
+}
+
+.imprint-copy {
+  grid-area: copy;
+  min-width: 0;
+  width: 100%;
+  max-width: 650px;
+  padding-left: 0;
+}
+
+.portrait-orbit {
+  grid-area: portrait;
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  min-height: 0;
+  height: min(62vh, 540px);
+  justify-self: center;
+}
+
+.imprint-foot {
+  grid-area: foot;
+  width: 100%;
+}
+
+.view-imprint h1 {
+  font-size: clamp(44px, 5.5vw, 82px);
+  overflow-wrap: normal;
+}
+
+.signal-nav {
+  gap: clamp(14px, 2vw, 28px);
+  padding: 13px 24px;
+}
+
+.sig-glyph {
+  width: 24px;
+  height: 24px;
+}
+
+.sig-label {
+  font-size: 8px;
+}
+
+@media (max-width: 1000px) {
+  .view-imprint {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 18px;
+  }
+
+  .view-imprint h1 {
+    font-size: clamp(40px, 5.2vw, 68px);
+  }
+}
+
+@media (max-width: 760px) {
+  .view-imprint {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .portrait-orbit {
+    height: 360px;
+    min-height: 300px;
+    max-width: 370px;
+    margin: 10px auto;
+  }
+}
