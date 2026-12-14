@@ -1,23 +1,25 @@
-# Syed Najum Ul Hassan — Portfolio
+# Syed Najum Ul Hassan — Field Atlas
 
-Personal portfolio for https://syednajum.github.io/
-
-## Features
-- Responsive portfolio with professional experience, projects, skills, and education.
-- Pixel-grid portrait reconstruction animation with replay control.
-- Subtle connected-node visual treatment and pointer interaction.
-- Filterable project cards and scroll-reveal sections.
-- Amal Academy Career-Prep Fellowship listed under Training & Development.
-- Downloadable CV at `assets/Syed_Najum_Ul_Hassan_CV.pdf`.
-
-## Deploy
-This repository is configured for GitHub Pages with GitHub Actions. Push the site files to the root of the `main` branch and make sure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+A portfolio website with an original visual system: a field atlas that treats information like terrain. Built with semantic HTML, CSS, Canvas 2D, and vanilla JavaScript.
 
 ## Local preview
-Run `python -m http.server 8000` from the repository root, then visit http://localhost:8000.
 
-## Featured projects
-- [Meme RAG](https://github.com/syednajum/meme_rag) · [Live demo](https://syednajum-meme-rag.hf.space/)
-- [Legal Commentary URL Discovery](https://github.com/syednajum/URL-Scraper)
-- [Heart Disease Prediction](https://github.com/syednajum/TabNet-CVD)
-- [Mental Disorder Classification](https://github.com/syednajum/mental-disorder-classification)
+From this directory:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000.
+
+## Deploy
+
+This repository is configured for GitHub Pages through GitHub Actions. Keep the files in the repository root and set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+
+## Contents
+
+- `index.html` — portfolio content
+- `assets/css/site.css` — design system and responsive layout
+- `assets/js/site.js` — interactive cartography, filters, navigation, and reveals
+- `assets/img/najum-portrait.webp` — supplied portrait
+- `assets/Syed_Najum_Ul_Hassan_CV.pdf` — CV download
