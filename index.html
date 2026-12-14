@@ -22,7 +22,7 @@
     <a class="brand" href="#top" aria-label="Syed Najum home"><span class="brand-mark">N.</span><span>SYED NAJUM</span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
     <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Stack</a>
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Stack</a><a href="#credentials">Training</a>
       <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -44,6 +44,12 @@
         </div>
       </div>
       <div class="hero-visual portrait-visual" aria-label="Portrait of Syed Najum Ul Hassan">
+        <div class="portrait-network" aria-hidden="true">
+          <svg viewBox="0 0 520 540" preserveAspectRatio="none">
+            <path d="M42 122 L126 72 L208 112 L284 56 L392 105 L470 65 M42 122 L74 264 L160 312 L208 112 M392 105 L440 232 L350 302 L470 65 M74 264 L42 415 L155 466 L255 420 L350 302 L440 232 M155 466 L208 112 M255 420 L284 56 M350 302 L392 105"/>
+            <circle cx="42" cy="122" r="3"/><circle cx="126" cy="72" r="2.5"/><circle cx="208" cy="112" r="3"/><circle cx="284" cy="56" r="2.5"/><circle cx="392" cy="105" r="3"/><circle cx="470" cy="65" r="2.5"/><circle cx="74" cy="264" r="3"/><circle cx="160" cy="312" r="2.5"/><circle cx="440" cy="232" r="3"/><circle cx="350" cy="302" r="2.5"/><circle cx="42" cy="415" r="2.5"/><circle cx="155" cy="466" r="3"/><circle cx="255" cy="420" r="2.5"/>
+          </svg>
+        </div>
         <div class="portrait-halo" aria-hidden="true"></div>
         <div class="portrait-orbit portrait-orbit-one" aria-hidden="true"></div>
         <div class="portrait-orbit portrait-orbit-two" aria-hidden="true"></div>
@@ -51,10 +57,14 @@
         <span class="portrait-watermark" aria-hidden="true">N.</span>
         <figure class="portrait-frame">
           <img src="assets/najum-portrait.webp" alt="Syed Najum Ul Hassan, AI/ML Engineer" fetchpriority="high">
+          <canvas class="portrait-pixel-canvas" aria-hidden="true"></canvas>
+          <span class="portrait-scanline" aria-hidden="true"></span>
           <span class="portrait-image-shade" aria-hidden="true"></span>
           <figcaption class="portrait-caption"><span>SYED NAJUM UL HASSAN</span><small>AI / ML ENGINEER</small></figcaption>
         </figure>
         <div class="portrait-fact"><span class="portrait-fact-dot"></span><div><strong>Building useful AI.</strong><small>LAHORE, PAKISTAN · AVAILABLE FOR COLLABORATION</small></div></div>
+        <div class="portrait-terminal" aria-live="polite"><span class="terminal-led"></span><span class="pixel-status">IMAGE RECONSTRUCTION / READY</span></div>
+        <button class="portrait-replay" type="button" aria-label="Replay portrait pixel reveal"><span aria-hidden="true">↻</span> REPLAY BUILD</button>
         <span class="portrait-side-note">DOCUMENT INTELLIGENCE · RETRIEVAL · AUTOMATION</span>
         <span class="portrait-coordinate" aria-hidden="true">31°32′N&nbsp; 74°21′E</span>
       </div>
@@ -101,8 +111,14 @@
     <section id="projects" class="section projects-section">
       <div class="section-kicker"><span>03 / SELECTED WORK</span><span class="kicker-rule"></span></div>
       <div class="section-heading-row"><h2>Built, tested<br><span class="muted-heading">and shipped.</span></h2><p>A selection of projects across retrieval, automation, and applied machine learning.</p></div>
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true">ALL WORK <span>04</span></button>
+        <button class="project-filter" type="button" data-filter="retrieval" aria-pressed="false">RETRIEVAL</button>
+        <button class="project-filter" type="button" data-filter="automation" aria-pressed="false">AUTOMATION</button>
+        <button class="project-filter" type="button" data-filter="ml" aria-pressed="false">MACHINE LEARNING</button>
+      </div>
       <div class="project-grid">
-        <article class="project-card project-featured">
+        <article class="project-card project-featured" data-category="retrieval">
           <div class="project-top"><span class="project-number">01 — RETRIEVAL</span><span class="project-arrow">↗</span></div>
           <div class="project-visual meme-visual"><div class="visual-chip">QUERY → EMBEDDING → MATCH</div><div class="meme-stack"><span>OCR</span><span>VECTOR</span><span>RAG</span></div><div class="visual-caption">SEARCH BY MEANING<br>NOT FILE NAME</div></div>
           <div class="project-meta"><div><h3>Meme RAG</h3><p>Semantic image retrieval</p></div><span class="project-year">2026</span></div>
@@ -110,7 +126,7 @@
           <div class="tag-row"><span>EasyOCR</span><span>Sentence Transformers</span><span>ChromaDB</span><span>Groq</span><span>Gradio</span></div>
           <div class="project-links"><a href="https://github.com/syednajum/meme_rag" target="_blank" rel="noopener">VIEW REPOSITORY ↗</a><a href="https://syednajum-meme-rag.hf.space/" target="_blank" rel="noopener">LIVE DEMO ↗</a></div>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="automation">
           <div class="project-top"><span class="project-number">02 — AUTOMATION</span><span class="project-arrow">↗</span></div>
           <div class="project-visual url-visual"><div class="url-window"><div class="window-dots"><i></i><i></i><i></i></div><div class="url-row"><span>title.search</span><b>→</b><strong>resolved URL</strong></div><div class="url-progress"><i></i></div><div class="url-status">SAVED · RESUMABLE · VERIFIED</div></div></div>
           <div class="project-meta"><div><h3>Legal Commentary URL Discovery</h3><p>Browser-based legal content discovery</p></div><span class="project-year">2026</span></div>
@@ -118,7 +134,7 @@
           <div class="tag-row"><span>Python</span><span>Selenium</span><span>pandas</span></div>
           <div class="project-links"><a href="https://github.com/syednajum/URL-Scraper" target="_blank" rel="noopener">VIEW REPOSITORY ↗</a></div>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="ml">
           <div class="project-top"><span class="project-number">03 — APPLIED ML</span><span class="project-arrow">↗</span></div>
           <div class="project-visual tabnet-visual"><div class="metric-orbit"><strong>88.5<small>%</small></strong><span>TEST ACCURACY</span></div><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-dot"></div></div>
           <div class="project-meta"><div><h3>Heart Disease Prediction</h3><p>Interpretable tabular learning</p></div><span class="project-year">2025</span></div>
@@ -126,7 +142,7 @@
           <div class="tag-row"><span>PyTorch-TabNet</span><span>scikit-learn</span><span>SHAP</span></div>
           <div class="project-links"><a href="https://github.com/syednajum/TabNet-CVD" target="_blank" rel="noopener">VIEW REPOSITORY ↗</a></div>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-category="ml">
           <div class="project-top"><span class="project-number">04 — AUTOML</span><span class="project-arrow">↗</span></div>
           <div class="project-visual automl-visual"><div class="automl-score"><span>MACRO AUC</span><strong>0.9576</strong><div class="score-bar"><i></i></div><span>VOTING ENSEMBLE</span></div><div class="automl-orbit">ML</div></div>
           <div class="project-meta"><div><h3>Mental Disorder Classification</h3><p>Azure AutoML classification</p></div><span class="project-year">2025</span></div>
@@ -148,13 +164,25 @@
       </div>
     </section>
 
+
+    <section id="credentials" class="section credentials-section">
+      <div class="section-kicker"><span>05 / TRAINING & DEVELOPMENT</span><span class="kicker-rule"></span></div>
+      <div class="credentials-heading"><div><h2>Learning that<br><span class="muted-heading">keeps compounding.</span></h2><p>Professional development documented in my CV.</p></div><span class="credential-index">CREDENTIAL LOG / 001</span></div>
+      <article class="credential-card reveal-target">
+        <div class="credential-monogram" aria-hidden="true">A<span>+</span></div>
+        <div class="credential-copy"><div class="credential-meta"><span>PROFESSIONAL TRAINING</span><span>AUG — NOV 2025</span></div><h3>Career-Prep Fellow</h3><p class="credential-provider">Amal Academy</p><p>Completed 150+ hours of training focused on communication, problem-solving, and collaborative leadership.</p><div class="credential-tags"><span>COMMUNICATION</span><span>PROBLEM-SOLVING</span><span>COLLABORATIVE LEADERSHIP</span></div></div>
+        <div class="credential-hours"><strong>150<span>+</span></strong><small>TRAINING<br>HOURS</small></div>
+      </article>
+      <p class="credential-note">This is listed as additional training in my CV; no separate certification title or credential URL is provided there.</p>
+    </section>
+
     <section class="section education-section">
-      <div class="section-kicker"><span>05 / EDUCATION</span><span class="kicker-rule"></span></div>
+      <div class="section-kicker"><span>06 / EDUCATION</span><span class="kicker-rule"></span></div>
       <div class="education-layout"><div><p class="mini-label">2021 — 2025</p><h2>Bachelor's in<br>Computer Science</h2><p class="company">The University of Agriculture, Peshawar</p></div><div class="education-detail"><div class="education-score">3.47 <span>/ 4.00 CGPA</span></div><p><strong>Thesis — Heart Disease Prediction using TabNet with SHAP Explanations</strong><br>Compared TabNet against Logistic Regression, SVM, and Random Forest on the UCI Cleveland dataset.</p><div class="training-note"><span class="training-mark">A</span><p><strong>Career-Prep Fellow — Amal Academy</strong><br>August – November 2025 · Completed 150+ hours of training in communication, problem-solving, and collaborative leadership.</p></div></div></div>
     </section>
 
     <section id="contact" class="contact-section">
-      <div class="contact-inner"><div class="section-kicker"><span>06 / CONTACT</span><span class="kicker-rule"></span></div><p class="mini-label">HAVE A PROBLEM WORTH SOLVING?</p><h2>Let's build<br><span class="accent-text">something useful.</span></h2><div class="contact-bottom"><a class="contact-email" href="mailto:najum.hassan@outlook.com">najum.hassan@outlook.com <span>↗</span></a><div class="contact-links"><a href="https://github.com/syednajum" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://linkedin.com/in/syednajum" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="tel:+923144451207">+92 314 4451207</a></div></div></div>
+      <div class="contact-inner"><div class="section-kicker"><span>07 / CONTACT</span><span class="kicker-rule"></span></div><p class="mini-label">HAVE A PROBLEM WORTH SOLVING?</p><h2>Let's build<br><span class="accent-text">something useful.</span></h2><div class="contact-bottom"><a class="contact-email" href="mailto:najum.hassan@outlook.com">najum.hassan@outlook.com <span>↗</span></a><div class="contact-links"><a href="https://github.com/syednajum" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://linkedin.com/in/syednajum" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="tel:+923144451207">+92 314 4451207</a></div></div></div>
     </section>
   </main>
 
