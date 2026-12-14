@@ -453,3 +453,22 @@ h1 em, h2 em { color: var(--aqua); font-style: normal; text-shadow: 0 0 38px rgb
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ORUUN — correct spatial grid placement */
+
+.organism > .axis-left {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.organism > .chamber {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.organism > .axis-right {
+    grid-column: 3;
+    grid-row: 1;
+}
