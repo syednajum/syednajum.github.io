@@ -1,164 +1,66 @@
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
 
-  // A small, generative cartography field: contour lines bend around the pointer.
-  const canvas = document.getElementById('fieldCanvas');
-  const field = document.getElementById('portraitField');
-  const fieldButton = document.getElementById('fieldControl');
-  if (canvas && field) {
-    const ctx = canvas.getContext('2d');
-    let width = 0, height = 0, dpr = 1, raf = 0, fieldMode = false;
-    let pointer = { x: .5, y: .5, active: false };
-    let tick = 0;
-    const palette = ['rgba(23,49,47,.31)', 'rgba(214,106,76,.56)', 'rgba(23,49,47,.17)'];
-
-    function resize() {
-      const rect = field.getBoundingClientRect();
-      width = rect.width; height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (raf) cancelAnimationFrame(raf);
-      draw(reduceMotion);
-    }
-
-    function draw(staticFrame = false) {
-      if (!ctx || !width || !height) return;
-      ctx.clearRect(0, 0, width, height);
-      const cx = width * (.5 + (pointer.x - .5) * (pointer.active ? .14 : .025));
-      const cy = height * (.5 + (pointer.y - .5) * (pointer.active ? .12 : .02));
-      const minDim = Math.min(width, height);
-      const count = fieldMode ? 18 : 13;
-      const speed = reduceMotion || staticFrame ? 0 : (fieldMode ? .010 : .003);
-      const t = tick * speed;
-
-      for (let ring = 0; ring < count; ring++) {
-        const base = minDim * (.16 + ring * (fieldMode ? .026 : .033));
-        ctx.beginPath();
-        for (let step = 0; step <= 180; step++) {
-          const a = (step / 180) * Math.PI * 2;
-          const wave = Math.sin(a * 3 + ring * .52 + t) * minDim * .018
-            + Math.cos(a * 5 - ring * .31 - t * .8) * minDim * .011
-            + Math.sin(a * 7 + ring * .18 + t * .45) * minDim * .006;
-          const dx = Math.cos(a), dy = Math.sin(a);
-          const px = cx + dx * (base + wave) + Math.sin(a * 2 + t) * minDim * .014;
-          const py = cy + dy * (base * .72 + wave) + Math.cos(a * 3 - t) * minDim * .012;
-          if (step === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = palette[ring % palette.length];
-        ctx.globalAlpha = fieldMode ? .95 : .75;
-        ctx.lineWidth = ring % 4 === 0 ? 1.05 : .65;
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      // Discrete survey points: sparse on purpose, not a starfield.
-      const nodes = [
-        [.12,.18], [.83,.16], [.9,.42], [.08,.72], [.22,.88], [.77,.84],
-        [.35,.12], [.64,.91], [.48,.08], [.95,.68]
-      ];
-      nodes.forEach(([nx, ny], index) => {
-        const x = nx * width + Math.sin(t * 1.2 + index) * 4;
-        const y = ny * height + Math.cos(t + index * .7) * 4;
-        const radius = fieldMode ? 2.2 : 1.5;
-        ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = index % 3 === 0 ? '#d66a4c' : '#17312f'; ctx.fill();
-        if (fieldMode && index % 2 === 0) {
-          ctx.beginPath(); ctx.arc(x, y, 8 + Math.sin(t + index) * 2, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(214,106,76,.38)'; ctx.lineWidth = .65; ctx.stroke();
-        }
-      });
-      if (!reduceMotion && !staticFrame) { tick += 1; raf = requestAnimationFrame(() => draw(false)); }
-    }
-
-    field.addEventListener('pointermove', (event) => {
-      const rect = field.getBoundingClientRect();
-      pointer.x = (event.clientX - rect.left) / rect.width;
-      pointer.y = (event.clientY - rect.top) / rect.height;
-      pointer.active = true;
-    });
-    field.addEventListener('pointerleave', () => { pointer.active = false; });
-    if (fieldButton) {
-      fieldButton.addEventListener('click', () => {
-        fieldMode = !fieldMode;
-        fieldButton.setAttribute('aria-pressed', String(fieldMode));
-        fieldButton.innerHTML = `<span class="control-dot"></span> ${fieldMode ? 'EXIT FIELD MODE' : 'ENTER FIELD MODE'}`;
-        if (reduceMotion) draw(true);
-      });
-    }
-    const observer = new ResizeObserver(resize);
-    observer.observe(field);
-    resize();
+  // Pointer aura and page progress.
+  const aura = $('.cursor-aura');
+  if (aura && matchMedia('(pointer:fine)').matches) {
+    let ax = -300, ay = -300;
+    window.addEventListener('pointermove', e => { ax = e.clientX; ay = e.clientY; aura.style.opacity = '.9'; aura.style.left = `${ax}px`; aura.style.top = `${ay}px`; }, {passive:true});
+    document.addEventListener('pointerleave', () => aura.style.opacity = '0');
   }
+  const progress = $('.scroll-progress span');
+  let scrollQueued = false;
+  const updateProgress = () => {
+    if (scrollQueued) return; scrollQueued = true;
+    requestAnimationFrame(() => { const max = document.documentElement.scrollHeight - innerHeight; if (progress) progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`; scrollQueued = false; });
+  };
+  addEventListener('scroll', updateProgress, {passive:true}); updateProgress();
 
-  // Project index filters — keep the content in place, reveal only matching records.
-  const filters = document.querySelectorAll('.filter-button');
-  const projects = document.querySelectorAll('.project-row');
-  filters.forEach((button) => button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filters.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    projects.forEach((project) => {
-      project.hidden = filter !== 'all' && project.dataset.category !== filter;
-    });
-  }));
+  // Constellation atmosphere: softly connected points react to pointer position.
+  function constellation(canvas, options = {}) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d'); if (!ctx) return;
+    let w=0,h=0,dpr=1,raf=0,points=[],mouse={x:-1000,y:-1000};
+    const count = options.count || 76, distance = options.distance || 115, color = options.color || '114,227,210';
+    function resize(){ const rect=canvas.getBoundingClientRect(); w=rect.width;h=rect.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:Math.round(w*h/15000)+count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.5+.4,phase:Math.random()*6}));draw(true); }
+    function draw(staticFrame=false){ctx.clearRect(0,0,w,h);points.forEach(p=>{if(!staticFrame&&!reduced){p.x+=p.vx;p.y+=p.vy;p.phase+=.006;}if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<130&&!staticFrame){p.x+=dx/d*(130-d)*.0012;p.y+=dy/d*(130-d)*.0012;}});for(let i=0;i<points.length;i++){for(let j=i+1;j<points.length;j++){const a=points[i],b=points[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<distance){ctx.strokeStyle=`rgba(${color},${(1-d/distance)*.22})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=i%13===0?'rgba(255,120,104,.8)':`rgba(${color},.65)`;ctx.fill();});if(!staticFrame&&!reduced)raf=requestAnimationFrame(()=>draw(false));}
+    canvas.parentElement?.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;},{passive:true});canvas.parentElement?.addEventListener('pointerleave',()=>{mouse.x=-1000;mouse.y=-1000;});const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);resize();});ro.observe(canvas.parentElement||canvas);resize();
+  }
+  constellation($('#atmosphere'),{count:100,distance:130,color:'114,227,210'});
+  constellation($('#contactField'),{count:70,distance:105,color:'128,174,252'});
+
+  // Pixel reconstruction of the portrait. Tile positions resolve from a dispersed field.
+  const portraitCanvas=$('#portraitPixels'), portraitImage=new Image(); portraitImage.src='assets/img/najum-portrait.webp';
+  const shell=$('.portrait-shell'); let buildFrame=0, buildRAF=0, portraitTiles=[];
+  function buildPortrait(){ if(!portraitCanvas||!shell||!portraitImage.complete||!portraitImage.naturalWidth)return;cancelAnimationFrame(buildRAF);shell.classList.remove('complete');portraitCanvas.style.opacity='1';const rect=shell.getBoundingClientRect();const cssW=Math.max(1,rect.width),cssH=Math.max(1,rect.height),dpr=Math.min(devicePixelRatio||1,2);portraitCanvas.width=Math.round(cssW*dpr);portraitCanvas.height=Math.round(cssH*dpr);portraitCanvas.style.width=`${cssW}px`;portraitCanvas.style.height=`${cssH}px`;const ctx=portraitCanvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const tile=7,gap=1.2,cols=Math.ceil(cssW/tile),rows=Math.ceil(cssH/tile);const crop=Math.max(cssW/portraitImage.naturalWidth,cssH/portraitImage.naturalHeight),sw=cssW/crop,sh=cssH/crop,sx=(portraitImage.naturalWidth-sw)/2,sy=(portraitImage.naturalHeight-sh)*.22;const temp=document.createElement('canvas');temp.width=cols;temp.height=rows;const tctx=temp.getContext('2d',{willReadFrequently:true});tctx.drawImage(portraitImage,sx,sy,sw,sh,0,0,cols,rows);const pixels=tctx.getImageData(0,0,cols,rows).data;portraitTiles=[];for(let y=0;y<rows;y++){for(let x=0;x<cols;x++){const i=(y*cols+x)*4;const alpha=pixels[i+3]/255;if(alpha<.1)continue;const delay=Math.random()*.52+(Math.hypot(x-cols/2,y-rows/2)/Math.hypot(cols/2,rows/2))*.24;portraitTiles.push({x:x*tile,y:y*tile,c:`rgba(${pixels[i]},${pixels[i+1]},${pixels[i+2]},${alpha})`,delay,scatter:(Math.random()-.5)*cssW*.9,scatterY:(Math.random()-.5)*cssH*.9});}}portraitTiles.sort(()=>Math.random()-.5);const start=performance.now();const duration=1500;function frame(now){const p=Math.min(1,(now-start)/duration);const ease=1-Math.pow(1-p,3);ctx.clearRect(0,0,cssW,cssH);for(const t of portraitTiles){const local=Math.max(0,Math.min(1,(p-t.delay*.5)/(1-t.delay*.5)));const e=1-Math.pow(1-local,3);const x=t.x+(t.scatter*(1-e)),y=t.y+(t.scatterY*(1-e));ctx.globalAlpha=Math.max(0,Math.min(1,local*1.5));ctx.fillStyle=t.c;ctx.fillRect(Math.round(x),Math.round(y),tile-gap,tile-gap);}ctx.globalAlpha=1;if(p<1){buildRAF=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,cssW,cssH);shell.classList.add('complete');portraitCanvas.classList.add('built');}}buildRAF=requestAnimationFrame(frame);}
+  if(portraitImage.complete)buildPortrait();else portraitImage.addEventListener('load',buildPortrait,{once:true});
+  $('#rebuildPortrait')?.addEventListener('click',()=>{portraitCanvas?.classList.remove('built');buildPortrait();});
+  const shellObserver=new ResizeObserver(()=>{if(portraitImage.complete)buildPortrait();});if(shell)shellObserver.observe(shell);
+
+  // Project archive filter.
+  const filterButtons=$$('.filter'),projectCards=$$('.project-card');
+  filterButtons.forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.filter;filterButtons.forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});projectCards.forEach(card=>{const show=key==='all'||card.dataset.category===key;card.hidden=!show;});}));
+
+  // Interactive capability map.
+  const capabilities={
+    retrieval:{code:'01',name:'Language & retrieval',description:'Connecting language models to the right source material through semantic chunking, embeddings, and retrieval.',tags:['RAG','Embeddings','Semantic Search','Milvus','ChromaDB','Sentence Transformers','OCR','EasyOCR','Groq']},
+    engineering:{code:'02',name:'Engineering & systems',description:'Building the services and data foundations that keep AI workflows usable, maintainable, and observable.',tags:['Python','SQL','FastAPI','PostgreSQL','SQLAlchemy','Docker','Git','Linux','Gradio']},
+    learning:{code:'03',name:'Machine learning & evaluation',description:'Training, comparing, and interpreting models with an emphasis on evidence, baselines, and meaningful metrics.',tags:['scikit-learn','pandas','NumPy','PyTorch-TabNet','SHAP','Azure AutoML','Model Evaluation']},
+    automation:{code:'04',name:'Browser automation & data acquisition',description:'Automating real-world information retrieval with robust navigation, retries, incremental persistence, and resumability.',tags:['Playwright','Selenium','Browser Automation','Retries','Resumable Workflows','Data Validation']}
+  };
+  $$('.cap-node').forEach(button=>button.addEventListener('click',()=>{const item=capabilities[button.dataset.cap];if(!item)return;$$('.cap-node').forEach(n=>n.classList.toggle('active',n===button));$('#capCode').textContent=item.code;$('#capName').textContent=item.name;$('#capDescription').textContent=item.description;$('#capTags').innerHTML=item.tags.map(tag=>`<span>${tag}</span>`).join('');}));
 
   // Mobile navigation.
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('.main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
-  }
+  const menu=$('.menu-button'),nav=$('.nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');});$$('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));
 
-  // The reading line and active section marker act as a quiet navigation instrument.
-  const readingLine = document.querySelector('.reading-line span');
-  const navLinks = [...document.querySelectorAll('.main-nav a[data-nav]')];
-  const sections = navLinks.map((link) => document.getElementById(link.dataset.nav)).filter(Boolean);
-  let scrollQueued = false;
-  function onScroll() {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (readingLine) readingLine.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
-      let activeId = '';
-      sections.forEach((section) => { if (section.getBoundingClientRect().top < window.innerHeight * .42) activeId = section.id; });
-      navLinks.forEach((link) => link.classList.toggle('active', link.dataset.nav === activeId));
-      scrollQueued = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // Scroll reveal; reduced-motion preference disables the transition entirely.
+  const revealTargets=$$('.intro-grid,.signal-strip,.work-heading,.project-card,.stack-heading,.capability-map,.capability-detail,.journey-heading,.timeline-entry,.education-footer,.contact-heading');
+  if('IntersectionObserver'in window&&!reduced){revealTargets.forEach((el,i)=>{el.classList.add('reveal');if(el.classList.contains('project-card'))el.style.transitionDelay=`${(i%2)*80}ms`;});const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target);}}),{threshold:.12});revealTargets.forEach(el=>io.observe(el));}
 
-  // Soft entrance for records; reduced-motion users see the full page immediately.
-  const revealTargets = document.querySelectorAll('.profile-layout, .principle-strip, .work-heading, .project-row, .method-layout, .record-entry, .credential-boundary, .contact-heading');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    revealTargets.forEach((element, index) => {
-      element.classList.add('reveal');
-      if (element.classList.contains('project-row')) element.style.setProperty('--delay', `${(index % 4) * 55}ms`);
-    });
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-      });
-    }, { threshold: .12, rootMargin: '0px 0px -35px 0px' });
-    revealTargets.forEach((element) => revealObserver.observe(element));
-  }
+  // Subtle pointer tilt on wide screens, no forced motion on touch devices.
+  if(matchMedia('(pointer:fine)').matches){projectCards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--mx',`${x*100}%`);card.style.setProperty('--my',`${y*100}%`);card.style.transform=`perspective(900px) rotateX(${(0.5-y)*2.2}deg) rotateY(${(x-.5)*2.5}deg) translateY(-2px)`;});card.addEventListener('pointerleave',()=>{card.style.transform='';});});}
 })();

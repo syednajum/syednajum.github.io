@@ -3,208 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e5d9">
-  <meta name="description" content="Syed Najum Ul Hassan — AI/ML Engineer building multilingual document intelligence, retrieval systems, and grounded automation.">
-  <meta property="og:title" content="Syed Najum Ul Hassan — Intelligence Cartographer">
-  <meta property="og:description" content="A field atlas of systems, experiments, and work by Syed Najum Ul Hassan.">
-  <meta property="og:type" content="website">
-  <title>Syed Najum Ul Hassan — Field Atlas</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <meta name="theme-color" content="#070b13">
+  <meta name="description" content="Syed Najum Ul Hassan — AI/ML Engineer building retrieval systems, multilingual document intelligence, and grounded automation.">
+  <meta property="og:title" content="Syed Najum Ul Hassan — Systems, made meaningful">
+  <meta property="og:description" content="AI/ML engineering, retrieval systems, document intelligence, and experiments.">
+  <title>Syed Najum Ul Hassan — AI/ML Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-  <div class="paper-grain" aria-hidden="true"></div>
-  <div class="reading-line" aria-hidden="true"><span></span></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-aura" aria-hidden="true"></div>
+  <div class="scroll-progress"><span></span></div>
 
-  <header class="masthead">
-    <a class="signature" href="#origin" aria-label="Return to beginning">
-      <span class="signature-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="signature-name">NAJUM <small>/ ERUUN ATLAS 01</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#profile" data-nav="profile">Profile <b>01</b></a>
-      <a href="#work" data-nav="work">Work <b>02</b></a>
-      <a href="#method" data-nav="method">Method <b>03</b></a>
-      <a href="#record" data-nav="record">Record <b>04</b></a>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Najum home"><span class="mark">N<span>·</span></span><span class="wordmark-text">NAJUM<span> / ENGINEER & BUILDER</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#signal">Profile</a><a href="#work">Selected work</a><a href="#stack">Capabilities</a><a href="#path">Journey</a>
     </nav>
-    <a class="availability" href="mailto:najum.hassan@outlook.com"><span></span> OPEN TO GOOD QUESTIONS</a>
-    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <a class="top-contact" href="mailto:najum.hassan@outlook.com">LET'S CONNECT <span>↗</span></a>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
 
-  <main>
-    <section class="origin" id="origin">
-      <div class="origin-topline">
-        <span><i class="tiny-symbol">⌁</i> HUMAN / ERUUN INDEX</span>
-        <span>PAKISTAN &nbsp; / &nbsp; FIELD NODE 031</span>
-        <span>ARCHIVE STATUS <b>ACTIVE</b></span>
-      </div>
-
-      <div class="hero-grid">
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-atmosphere" id="atmosphere" aria-hidden="true"></canvas>
+      <div class="hero-gridline" aria-hidden="true"></div>
+      <div class="hero-meta"><span><b class="live-dot"></b> AVAILABLE FOR INTERESTING PROBLEMS</span><span>LAHORE, PK <i>·</i> 31°32' N</span><span>PORTFOLIO / 001</span></div>
+      <div class="hero-content">
         <div class="hero-copy">
-          <p class="overline"><span class="overline-rule"></span> A PRACTICE OF MAKING SENSE</p>
-          <h1>I work where<br>information becomes<br><em>understanding.</em></h1>
-          <p class="hero-intro">I’m Syed Najum Ul Hassan — an AI/ML Engineer building systems that turn difficult documents, scattered evidence, and unstructured data into something searchable, useful, and grounded.</p>
-          <div class="hero-actions">
-            <a class="action-primary" href="#work">Explore the work <span>↘</span></a>
-            <a class="action-text" href="assets/Syed_Najum_Ul_Hassan_CV.pdf" target="_blank" rel="noopener">Read my CV <span>↗</span></a>
-          </div>
-          <div class="hero-coordinate">
-            <span class="coordinate-mark">01</span>
-            <span>PYTHON / RETRIEVAL / DOCUMENT INTELLIGENCE</span>
-          </div>
+          <p class="eyebrow"><span class="eyebrow-bar"></span> AI / ML ENGINEER <span class="eyebrow-slash">—</span> SYSTEMS THINKER</p>
+          <h1 id="hero-title">Make the<br>complex <em>make sense.</em></h1>
+          <p class="hero-lede">I build intelligent systems that turn unstructured information into searchable knowledge — from multilingual legal documents to retrieval workflows grounded in evidence.</p>
+          <div class="hero-buttons"><a class="button button-bright" href="#work">EXPLORE THE WORK <span>↘</span></a><a class="button button-line" href="assets/Syed_Najum_Ul_Hassan_CV.pdf" target="_blank" rel="noopener">OPEN CURRICULUM VITAE <span>↗</span></a></div>
+          <div class="hero-footerline"><span>PYTHON <i>·</i> RAG <i>·</i> VECTOR SEARCH <i>·</i> OCR</span><span>SCROLL TO DECODE <b>↓</b></span></div>
         </div>
 
-        <div class="portrait-field" id="portraitField">
-          <canvas id="fieldCanvas" aria-hidden="true"></canvas>
-          <div class="portrait-frame">
-            <div class="portrait-index">PLATE N° 001 <span>SUBJECT / NAJUM</span></div>
-            <img src="assets/img/najum-portrait.webp" alt="Portrait of Syed Najum Ul Hassan">
-            <div class="portrait-caption"><span>INTELLIGENCE IS A WAY OF SEEING.</span><b>01—04</b></div>
-          </div>
-          <div class="field-stamp stamp-one"><span class="stamp-glyph">◉</span><span>OBSERVE<br>BEFORE FORM</span></div>
-          <div class="field-stamp stamp-two"><span class="stamp-glyph">⌁</span><span>TRACE<br>THE SOURCE</span></div>
-          <button class="field-control" id="fieldControl" type="button" aria-pressed="false"><span class="control-dot"></span> ENTER FIELD MODE</button>
-          <div class="field-axis axis-x">X / 04.1</div>
-          <div class="field-axis axis-y">Y / 12.8</div>
+        <div class="portrait-stage" id="portraitStage">
+          <div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div><div class="stage-orbit orbit-c"></div>
+          <div class="orbit-label label-a">IDENTITY NODE <b>01</b></div><div class="orbit-label label-b">SIGNAL / ACTIVE</div>
+          <div class="portrait-shell"><canvas id="portraitPixels" aria-label="Pixel reconstruction of Syed Najum's portrait"></canvas><img class="portrait-fallback" src="assets/img/najum-portrait.webp" alt="Portrait of Syed Najum Ul Hassan"><div class="portrait-scan"></div><div class="portrait-corner corner-tl"></div><div class="portrait-corner corner-br"></div></div>
+          <div class="portrait-chip"><span class="chip-pulse"></span><span><b>NAJUM / 001</b><small>HUMAN INTERFACE</small></span><span class="chip-hex">0x4E</span></div>
+          <button class="rebuild-button" id="rebuildPortrait" type="button"><span>↻</span> REBUILD IMAGE</button>
+          <div class="stage-coordinates">X 31.5204 <span>/</span> Y 74.3587</div>
         </div>
       </div>
-      <div class="hero-bottomline">
-        <span>AN INDEX OF QUESTIONS, SYSTEMS & EXPERIMENTS</span>
-        <a href="#profile">MOVE THROUGH THE ATLAS <span>↓</span></a>
+      <div class="hero-bottom"><span>AN INDEPENDENT INDEX OF THINGS I BUILD</span><span class="bottom-center">SCROLL <b>↓</b></span><span>01 — 05</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="signal">
+      <div class="section-rail"><span>01 / SIGNAL</span><span class="rail-line"></span><span>THE PERSON BEHIND THE SYSTEMS</span></div>
+      <div class="intro-grid">
+        <div class="intro-heading"><p class="micro-label">A LITTLE CONTEXT</p><h2>Curiosity is<br>the <em>starting point.</em></h2><div class="intro-glyph" aria-hidden="true"><svg viewBox="0 0 180 180"><path d="M90 5 L175 90 90 175 5 90Z"/><path d="M90 27 L153 90 90 153 27 90Z"/><path d="M90 49 L131 90 90 131 49 90Z"/><circle cx="90" cy="90" r="8"/></svg></div></div>
+        <div class="intro-description"><p class="intro-statement">I work at the intersection of language models, retrieval systems, and document engineering.</p><p>My day-to-day work is about making information usable: preparing difficult source material, extracting structure from documents, finding the right passages, and building systems that can explain where an answer came from.</p><p>I care about the engineering underneath the demo — data quality, traceability, validation, and the decision not to generate when the evidence isn't there.</p>
+          <div class="metrics"><div class="metric"><strong data-count="3.47">3.47</strong><small>BSCS CGPA <i>/ 4.00</i></small></div><div class="metric"><strong data-count="88.5">88.5<span>%</span></strong><small>TABNET TEST ACCURACY</small></div><div class="metric"><strong data-count="150">150<span>+</span></strong><small>AMAL ACADEMY HOURS</small></div></div>
+        </div>
+      </div>
+      <div class="signal-strip"><span class="signal-symbol">⌁</span><p>Less noise. Better retrieval. <em>Evidence over inference.</em></p><span class="signal-index">SIGNAL PRINCIPLE / 01</span></div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-wrap work-wrap">
+        <div class="section-rail rail-light"><span>02 / TRANSMISSIONS</span><span class="rail-line"></span><span>SELECTED BUILDS & EXPERIMENTS</span></div>
+        <div class="work-heading"><div><p class="micro-label">FROM IDEA TO IMPLEMENTATION</p><h2>Things made<br>to <em>work.</em></h2></div><p class="work-summary">A selection of systems across retrieval, automation, and applied machine learning. Open a record to inspect the source.</p></div>
+        <div class="work-toolbar"><span>FILTER THE ARCHIVE</span><div class="filters"><button class="filter active" data-filter="all" aria-pressed="true">ALL <b>04</b></button><button class="filter" data-filter="retrieval" aria-pressed="false">RETRIEVAL <b>01</b></button><button class="filter" data-filter="automation" aria-pressed="false">AUTOMATION <b>01</b></button><button class="filter" data-filter="ml" aria-pressed="false">MACHINE LEARNING <b>02</b></button></div></div>
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card project-one" data-category="retrieval" tabindex="0">
+            <div class="project-card-top"><span>PROJECT / 001</span><span>2026 <i>↗</i></span></div>
+            <div class="project-art art-retrieval"><div class="art-grid"></div><div class="query-node">QUERY</div><div class="retrieval-lines"><i></i><i></i><i></i><i></i></div><div class="retrieval-core">R<span>A</span>G</div><div class="result-nodes"><b></b><b></b><b></b></div><span class="art-caption">SEMANTIC IMAGE RETRIEVAL / LIVE DEMO</span></div>
+            <div class="project-type">RETRIEVAL SYSTEMS <span>01—04</span></div><h3>Meme RAG</h3><p>Natural-language meme search combining OCR, LLM-generated metadata, and vector retrieval. Text IDs and perceptual hashes reduce duplicates across ingestion and search.</p>
+            <div class="tech-tags"><span>EasyOCR</span><span>Sentence Transformers</span><span>ChromaDB</span><span>Groq</span><span>Gradio</span></div>
+            <div class="project-actions"><a href="https://github.com/syednajum/meme_rag" target="_blank" rel="noopener">SOURCE CODE ↗</a><a href="https://syednajum-meme-rag.hf.space/" target="_blank" rel="noopener">LIVE DEMO ↗</a></div>
+          </article>
+          <article class="project-card project-two" data-category="automation" tabindex="0">
+            <div class="project-card-top"><span>PROJECT / 002</span><span>2026 <i>↗</i></span></div>
+            <div class="project-art art-automation"><div class="browser-window"><div class="browser-top"><i></i><i></i><i></i><span>inview.nl / discovery</span></div><div class="browser-body"><div class="browser-query">TITLE <b>→</b> MATCH</div><div class="browser-track"><i></i></div><div class="browser-status"><span>FOUND</span><span>RESUMABLE</span><span>✓ SAVED</span></div></div></div><div class="art-caption">REDIRECT-AWARE / CRASH-SAFE PROCESSING</div></div>
+            <div class="project-type">RESEARCH AUTOMATION <span>02—04</span></div><h3>Legal Commentary URL Discovery</h3><p>Automated title-based URL discovery with redirect-aware matching, retries, incremental saves, resumable processing, and a live progress dashboard.</p>
+            <div class="tech-tags"><span>Python</span><span>Selenium</span><span>pandas</span><span>Automation</span></div>
+            <div class="project-actions"><a href="https://github.com/syednajum/URL-Scraper" target="_blank" rel="noopener">SOURCE CODE ↗</a></div>
+          </article>
+          <article class="project-card project-three" data-category="ml" tabindex="0">
+            <div class="project-card-top"><span>PROJECT / 003</span><span>2025 <i>↗</i></span></div>
+            <div class="project-art art-tabnet"><div class="chart-axis"><span>ACCURACY</span><span>MODEL COMPARISON</span></div><div class="bars"><i style="--bar:82%"></i><i style="--bar:84%"></i><i style="--bar:85%"></i><i class="bar-highlight" style="--bar:88.5%"></i></div><div class="chart-score">88.5<small>%</small></div><div class="chart-legend"><i></i> TABNET / TEST SET</div></div>
+            <div class="project-type">INTERPRETABLE MACHINE LEARNING <span>03—04</span></div><h3>Heart Disease Prediction</h3><p>Compared Logistic Regression, SVM, Random Forest, and TabNet on the UCI Cleveland dataset. TabNet achieved 88.5% accuracy and 0.88 F1, with SHAP explanations.</p>
+            <div class="tech-tags"><span>PyTorch-TabNet</span><span>scikit-learn</span><span>SHAP</span></div>
+            <div class="project-actions"><a href="https://github.com/syednajum/TabNet-CVD" target="_blank" rel="noopener">SOURCE CODE ↗</a></div>
+          </article>
+          <article class="project-card project-four" data-category="ml" tabindex="0">
+            <div class="project-card-top"><span>PROJECT / 004</span><span>2025 <i>↗</i></span></div>
+            <div class="project-art art-automl"><div class="automl-rings"><i></i><i></i><i></i><b>ML</b></div><div class="auc-value">0.9576<small>MACRO AUC</small></div><div class="auc-line"><i></i></div><span class="art-caption">VOTING ENSEMBLE / AZURE AUTOML</span></div>
+            <div class="project-type">AUTOMATED MACHINE LEARNING <span>04—04</span></div><h3>Mental Disorder Classification</h3><p>Multiclass classification using Azure AutoML. The best VotingEnsemble achieved 80.33% accuracy and 0.9576 macro AUC.</p>
+            <div class="tech-tags"><span>Azure AutoML</span><span>VotingEnsemble</span><span>Classification</span></div>
+            <div class="project-actions"><a href="https://github.com/syednajum/mental-disorder-classification" target="_blank" rel="noopener">SOURCE CODE ↗</a></div>
+          </article>
+        </div>
+        <div class="work-endline"><span>FOUR RECORDS SELECTED / MORE EXPERIMENTS ON GITHUB</span><a href="https://github.com/syednajum" target="_blank" rel="noopener">OPEN FULL ARCHIVE ↗</a></div>
       </div>
     </section>
 
-    <section class="profile section-shell" id="profile">
-      <div class="section-marker"><span class="marker-glyph glyph-person">◉</span><span>01 / THE OBSERVER</span><i></i><small>PROFILE RECORD</small></div>
-      <div class="profile-layout">
-        <div class="section-title-block">
-          <p class="eyebrow">A SHORT DESCRIPTION OF THE WORK</p>
-          <h2>Curiosity,<br>made <em>operational.</em></h2>
-        </div>
-        <div class="profile-text">
-          <p class="large-copy">I build the connective tissue between raw information and reliable answers.</p>
-          <p>My work sits across multilingual legal-document processing, Retrieval-Augmented Generation, semantic search, and browser automation. I’m especially interested in the unglamorous details that determine whether an AI system can be trusted: source quality, traceability, validation, and knowing when not to generate.</p>
-          <div class="measurements">
-            <div class="measurement"><strong>3.47<span>/4</span></strong><small>COMPUTER SCIENCE<br>CGPA</small></div>
-            <div class="measurement"><strong>88.5<span>%</span></strong><small>TABNET<br>TEST ACCURACY</small></div>
-            <div class="measurement"><strong>150<span>+</span></strong><small>AMAL ACADEMY<br>TRAINING HOURS</small></div>
-          </div>
-        </div>
+    <section class="stack-section section-wrap" id="stack">
+      <div class="section-rail"><span>03 / CAPABILITIES</span><span class="rail-line"></span><span>TOOLS ARE EXTENSIONS OF THOUGHT</span></div>
+      <div class="stack-heading"><div><p class="micro-label">CURRENT WORKING RANGE</p><h2>A connected<br><em>toolset.</em></h2></div><p>Explore the clusters. Each one represents a different part of how I take a problem from source material to a useful system.</p></div>
+      <div class="capability-map" id="capabilityMap">
+        <div class="map-center"><div class="map-core"><span>N</span><small>CORE</small></div><div class="core-ring ring-one"></div><div class="core-ring ring-two"></div></div>
+        <button class="cap-node node-retrieval active" data-cap="retrieval"><span class="node-orbit"></span><b>01</b><strong>RETRIEVAL</strong><small>RAG / SEARCH</small></button>
+        <button class="cap-node node-engineering" data-cap="engineering"><span class="node-orbit"></span><b>02</b><strong>ENGINEERING</strong><small>BUILD / DEPLOY</small></button>
+        <button class="cap-node node-learning" data-cap="learning"><span class="node-orbit"></span><b>03</b><strong>MACHINE LEARNING</strong><small>MODEL / EVALUATE</small></button>
+        <button class="cap-node node-automation" data-cap="automation"><span class="node-orbit"></span><b>04</b><strong>AUTOMATION</strong><small>DISCOVER / PROCESS</small></button>
+        <svg class="map-connections" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path d="M400 250 L165 95 M400 250 L635 95 M400 250 L165 405 M400 250 L635 405"/><circle cx="400" cy="250" r="4"/><circle cx="165" cy="95" r="4"/><circle cx="635" cy="95" r="4"/><circle cx="165" cy="405" r="4"/><circle cx="635" cy="405" r="4"/></svg>
       </div>
-      <div class="principle-strip">
-        <span>WORKING PRINCIPLE</span>
-        <p>“A result is only as useful as the path that lets another person verify it.”</p>
-        <span class="principle-mark">∴</span>
+      <div class="capability-detail" aria-live="polite"><div class="detail-code">CAPABILITY / <span id="capCode">01</span></div><div class="detail-name" id="capName">Language & retrieval</div><p id="capDescription">Connecting language models to the right source material through chunking, embeddings, and semantic retrieval.</p><div class="detail-tags" id="capTags"><span>RAG</span><span>Embeddings</span><span>Milvus</span><span>ChromaDB</span><span>Sentence Transformers</span><span>OCR</span></div></div>
+    </section>
+
+    <section class="journey-section" id="path">
+      <div class="section-wrap journey-wrap">
+        <div class="section-rail rail-light"><span>04 / TRAJECTORY</span><span class="rail-line"></span><span>EDUCATION / EXPERIENCE / FORMATION</span></div>
+        <div class="journey-heading"><div><p class="micro-label">THE PATH SO FAR</p><h2>Built by<br><em>doing.</em></h2></div><p>Learning, shipping, finding the next question, and returning to the work with better instruments.</p></div>
+        <div class="timeline">
+          <div class="timeline-spine"><span></span></div>
+          <article class="timeline-entry"><div class="timeline-date">2021 — 2025 <span>EDUCATION</span></div><div class="timeline-marker"></div><div class="timeline-copy"><h3>Bachelor's in Computer Science</h3><p class="timeline-place">The University of Agriculture, Peshawar</p><p>CGPA 3.47/4.00. Thesis on heart disease prediction using TabNet with SHAP explanations, compared against Logistic Regression, SVM, and Random Forest.</p></div><div class="timeline-index">01</div></article>
+          <article class="timeline-entry"><div class="timeline-date">AUG — NOV 2025 <span>FELLOWSHIP</span></div><div class="timeline-marker"></div><div class="timeline-copy"><h3>Career-Prep Fellow</h3><p class="timeline-place">Amal Academy</p><p>Completed 150+ hours of professional development in communication, problem-solving, and collaborative leadership.</p><div class="fellowship-stamp"><span>AMAL</span><b>FELLOW / 2025</b><i>✳</i></div></div><div class="timeline-index">02</div></article>
+          <article class="timeline-entry"><div class="timeline-date">FEB — MAY 2026 <span>INTERNSHIP</span></div><div class="timeline-marker"></div><div class="timeline-copy"><h3>AI/ML Engineering Intern</h3><p class="timeline-place">Seanode Technologies / Legisys B.V.</p><p>Prepared legal data for embedding-based search and LLM processing; audited missing content, duplicate records, and inconsistent metadata.</p></div><div class="timeline-index">03</div></article>
+          <article class="timeline-entry"><div class="timeline-date">MAY 2026 — NOW <span>PROFESSIONAL</span></div><div class="timeline-marker marker-current"></div><div class="timeline-copy"><h3>Junior AI/ML Engineer</h3><p class="timeline-place">Seanode Technologies / Legisys B.V. · Lahore, Pakistan</p><p>Developing multilingual legal-document processing and retrieval pipelines for EUR-Lex and HUDOC datasets using RAG, semantic chunking, Milvus, OCR, and browser automation.</p></div><div class="timeline-index">04</div></article>
+        </div>
+        <div class="education-footer"><div><span>ACADEMIC RECORD</span><strong>3.47 <small>/ 4.00</small></strong></div><div><span>ADDITIONAL DEVELOPMENT</span><strong>AMAL <small>ACADEMY</small></strong></div><a href="assets/Syed_Najum_Ul_Hassan_CV.pdf" target="_blank" rel="noopener">DOWNLOAD FULL CV ↗</a></div>
       </div>
     </section>
 
-    <section class="work section-shell dark-section" id="work">
-      <div class="section-marker marker-light"><span class="marker-glyph glyph-work">⌘</span><span>02 / THE BUILT WORLD</span><i></i><small>SELECTED PROJECTS</small></div>
-      <div class="work-heading">
-        <div><p class="eyebrow">THINGS THAT EXIST OUTSIDE THE NOTEBOOK</p><h2>Built to be<br><em>used.</em></h2></div>
-        <p class="work-intro">A small collection of retrieval, automation, and machine-learning work. Each record opens onto its source.</p>
-      </div>
-      <div class="project-tools" aria-label="Filter projects">
-        <span>FILTER THE INDEX</span>
-        <div class="filter-set">
-          <button class="filter-button active" data-filter="all" aria-pressed="true">ALL <b>04</b></button>
-          <button class="filter-button" data-filter="retrieval" aria-pressed="false">RETRIEVAL <b>01</b></button>
-          <button class="filter-button" data-filter="automation" aria-pressed="false">AUTOMATION <b>01</b></button>
-          <button class="filter-button" data-filter="learning" aria-pressed="false">MACHINE LEARNING <b>02</b></button>
-        </div>
-      </div>
-
-      <div class="project-list" id="projectList">
-        <article class="project-row" data-category="retrieval">
-          <div class="project-id">A / 01</div>
-          <div class="project-main">
-            <div class="project-topline"><span>RETRIEVAL SYSTEMS</span><span>2026</span></div>
-            <h3>Meme RAG <sup>↗</sup></h3>
-            <p>Natural-language search for visual material. OCR, generated metadata, and vector retrieval meet in one searchable collection, with duplicate suppression at ingestion and query time.</p>
-            <div class="project-tags"><span>EasyOCR</span><span>Sentence Transformers</span><span>ChromaDB</span><span>Groq</span><span>Gradio</span></div>
-            <div class="project-links"><a href="https://github.com/syednajum/meme_rag" target="_blank" rel="noopener">SOURCE REPOSITORY ↗</a><a href="https://syednajum-meme-rag.hf.space/" target="_blank" rel="noopener">LIVE EXPERIMENT ↗</a></div>
-          </div>
-          <div class="project-diagram diagram-retrieval" aria-hidden="true"><svg viewBox="0 0 220 160"><g class="diagram-grid"><path d="M0 40H220M0 80H220M0 120H220M55 0V160M110 0V160M165 0V160"/></g><path class="diagram-path" d="M22 116 C54 18 85 141 112 76 S168 27 198 52"/><circle cx="22" cy="116" r="5"/><circle cx="112" cy="76" r="5"/><circle cx="198" cy="52" r="5"/><circle class="diagram-pulse" cx="112" cy="76" r="18"/></svg><span>QUERY → MEANING → MATCH</span></div>
-        </article>
-
-        <article class="project-row" data-category="automation">
-          <div class="project-id">A / 02</div>
-          <div class="project-main">
-            <div class="project-topline"><span>RESEARCH AUTOMATION</span><span>2026</span></div>
-            <h3>Legal Commentary URL Discovery <sup>↗</sup></h3>
-            <p>Title-based discovery for legal commentary: redirect-aware matching, retries, incremental saves, and resumable processing, with a live dashboard to make progress visible.</p>
-            <div class="project-tags"><span>Python</span><span>Selenium</span><span>pandas</span><span>Browser Automation</span></div>
-            <div class="project-links"><a href="https://github.com/syednajum/URL-Scraper" target="_blank" rel="noopener">SOURCE REPOSITORY ↗</a></div>
-          </div>
-          <div class="project-diagram diagram-automation" aria-hidden="true"><div class="route-node node-a">TITLE</div><div class="route-line"></div><div class="route-node node-b">REDIRECT</div><div class="route-line"></div><div class="route-node node-c">URL</div><span>RETRY / SAVE / RESUME</span></div>
-        </article>
-
-        <article class="project-row" data-category="learning">
-          <div class="project-id">A / 03</div>
-          <div class="project-main">
-            <div class="project-topline"><span>INTERPRETABLE ML</span><span>2025</span></div>
-            <h3>Heart Disease Prediction <sup>↗</sup></h3>
-            <p>Compared Logistic Regression, SVM, Random Forest, and TabNet on the UCI Cleveland dataset. TabNet reached 88.5% test accuracy and 0.88 F1; SHAP supported model interpretation.</p>
-            <div class="project-tags"><span>PyTorch-TabNet</span><span>scikit-learn</span><span>SHAP</span></div>
-            <div class="project-links"><a href="https://github.com/syednajum/TabNet-CVD" target="_blank" rel="noopener">SOURCE REPOSITORY ↗</a></div>
-          </div>
-          <div class="project-diagram diagram-learning" aria-hidden="true"><svg viewBox="0 0 220 160"><g class="diagram-grid"><path d="M0 40H220M0 80H220M0 120H220M55 0V160M110 0V160M165 0V160"/></g><path d="M20 132 L57 97 L87 112 L120 55 L151 70 L196 24" class="chart-line"/><path d="M20 132 L57 97 L87 112 L120 55 L151 70 L196 24 L196 145 L20 145Z" class="chart-fill"/><circle cx="120" cy="55" r="5"/><circle cx="196" cy="24" r="5"/></svg><span>MODEL / EXPLANATION</span></div>
-        </article>
-
-        <article class="project-row" data-category="learning">
-          <div class="project-id">A / 04</div>
-          <div class="project-main">
-            <div class="project-topline"><span>AUTOMATED MACHINE LEARNING</span><span>2025</span></div>
-            <h3>Mental Disorder Classification <sup>↗</sup></h3>
-            <p>A multiclass classification workflow using Azure AutoML. The strongest VotingEnsemble achieved 80.33% accuracy and 0.9576 macro AUC.</p>
-            <div class="project-tags"><span>Azure AutoML</span><span>VotingEnsemble</span><span>Classification</span></div>
-            <div class="project-links"><a href="https://github.com/syednajum/mental-disorder-classification" target="_blank" rel="noopener">SOURCE REPOSITORY ↗</a></div>
-          </div>
-          <div class="project-diagram diagram-score" aria-hidden="true"><strong>0.9576</strong><span>MACRO AUC</span><div class="score-track"><i></i></div><small>VOTING ENSEMBLE</small></div>
-        </article>
-      </div>
-      <div class="project-footnote"><span>THE INDEX IS SELECTIVE, NOT EXHAUSTIVE.</span><a href="https://github.com/syednajum" target="_blank" rel="noopener">MORE ON GITHUB ↗</a></div>
-    </section>
-
-    <section class="method section-shell" id="method">
-      <div class="section-marker"><span class="marker-glyph glyph-method">⌁</span><span>03 / THE METHOD</span><i></i><small>TOOLS & PRACTICE</small></div>
-      <div class="method-layout">
-        <div class="method-title"><p class="eyebrow">A TOOL IS A DECISION</p><h2>My working<br><em>instruments.</em></h2><p class="method-note">The stack changes with the problem. These are the instruments I currently reach for.</p></div>
-        <div class="instrument-list">
-          <details class="instrument" open><summary><span class="instrument-number">I</span><span class="instrument-title">Language & retrieval</span><span class="instrument-mark">＋</span></summary><div class="instrument-content"><p>RAG · Embeddings · Semantic Search · Milvus · ChromaDB · Sentence Transformers · Transformers · Document Chunking · OCR · EasyOCR · Groq</p></div></details>
-          <details class="instrument"><summary><span class="instrument-number">II</span><span class="instrument-title">Engineering & automation</span><span class="instrument-mark">＋</span></summary><div class="instrument-content"><p>Python · SQL · FastAPI · PostgreSQL · SQLAlchemy · Playwright · Selenium · Docker · Git · Linux · Gradio</p></div></details>
-          <details class="instrument"><summary><span class="instrument-number">III</span><span class="instrument-title">Learning & evaluation</span><span class="instrument-mark">＋</span></summary><div class="instrument-content"><p>scikit-learn · pandas · NumPy · PyTorch-TabNet · SHAP · Azure AutoML · Model Evaluation</p></div></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="record section-shell" id="record">
-      <div class="section-marker"><span class="marker-glyph glyph-record">✳</span><span>04 / THE RECORD</span><i></i><small>EDUCATION & FORMATION</small></div>
-      <div class="record-grid">
-        <div class="record-heading"><p class="eyebrow">THE LONGER THREAD</p><h2>What shaped<br>the <em>practice.</em></h2></div>
-        <div class="record-timeline">
-          <article class="record-entry"><div class="record-date">2021 — 2025</div><div class="record-body"><h3>Bachelor’s in Computer Science</h3><p class="record-place">The University of Agriculture, Peshawar</p><p>CGPA 3.47/4.00. Thesis: heart disease prediction using TabNet with SHAP explanations, compared against Logistic Regression, SVM, and Random Forest.</p></div><span class="record-seal">EDU<br>01</span></article>
-          <article class="record-entry"><div class="record-date">AUG — NOV 2025</div><div class="record-body"><h3>Career-Prep Fellow</h3><p class="record-place">Amal Academy</p><p>Completed 150+ hours of training in communication, problem-solving, and collaborative leadership.</p><span class="credential-note">ADDITIONAL TRAINING / FELLOWSHIP</span></div><span class="record-seal seal-accent">AMAL<br>02</span></article>
-          <article class="record-entry"><div class="record-date">FEB — MAY 2026</div><div class="record-body"><h3>AI/ML Engineering Intern</h3><p class="record-place">Seanode Technologies / Legisys B.V.</p><p>Prepared legal data for embedding-based search and LLM processing; audited missing content, duplicate records, and inconsistent metadata.</p></div><span class="record-seal">WORK<br>03</span></article>
-          <article class="record-entry"><div class="record-date">MAY 2026 — NOW</div><div class="record-body"><h3>Junior AI/ML Engineer</h3><p class="record-place">Seanode Technologies / Legisys B.V. · Lahore</p><p>Develop multilingual legal-document processing and retrieval pipelines for EUR-Lex and HUDOC datasets, with RAG, OCR, vector search, and browser automation.</p></div><span class="record-seal">WORK<br>04</span></article>
-        </div>
-      </div>
-      <div class="credential-boundary"><div class="boundary-symbol">✳</div><div><span>TRAINING & CREDENTIAL NOTE</span><p>The CV lists the Amal Academy Career-Prep Fellowship as additional training. No separate named professional certifications are listed in the supplied CV, so none are fabricated here.</p></div></div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="contact-inner">
-        <div class="contact-coordinate">END OF RECORD <span>—</span> BEGINNING OF A CONVERSATION</div>
-        <div class="contact-heading"><h2>Bring me a<br><em>good problem.</em></h2><div class="contact-orbit" aria-hidden="true"><span></span><i></i><b></b></div></div>
-        <div class="contact-bottom"><a class="email-link" href="mailto:najum.hassan@outlook.com">najum.hassan@outlook.com <span>↗</span></a><div class="contact-links"><a href="https://github.com/syednajum" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://linkedin.com/in/syednajum" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="tel:+923144451207">+92 314 4451207</a></div></div>
-      </div>
+    <section class="contact-section" id="contact">
+      <canvas id="contactField" aria-hidden="true"></canvas>
+      <div class="contact-inner section-wrap"><div class="section-rail rail-light"><span>05 / OPEN CHANNEL</span><span class="rail-line"></span><span>END OF PAGE / START OF SOMETHING</span></div><p class="contact-overline">HAVE A GOOD PROBLEM?</p><h2>Let's make<br><em>something matter.</em></h2><div class="contact-row"><a class="contact-email" href="mailto:najum.hassan@outlook.com">najum.hassan@outlook.com <span>↗</span></a><div class="contact-social"><a href="https://github.com/syednajum" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://linkedin.com/in/syednajum" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="tel:+923144451207">+92 314 4451207</a></div></div></div>
     </section>
   </main>
 
-  <footer class="footer"><a class="footer-signature" href="#origin"><span class="signature-glyph"><i></i><i></i><i></i></span> NAJUM / ERUUN ATLAS 01</a><span>ERUUN FIELD CANON / RECORD 001</span><span>© <span id="year">2026</span> SYED NAJUM UL HASSAN</span></footer>
+  <footer class="footer"><a class="wordmark" href="#home"><span class="mark">N<span>·</span></span><span class="wordmark-text">NAJUM<span> / ENGINEER & BUILDER</span></span></a><span>INDEPENDENT SYSTEMS / THOUGHT / PRACTICE</span><span>© <span id="year">2026</span> SYED NAJUM UL HASSAN</span></footer>
   <script src="assets/js/site.js"></script>
 </body>
 </html>

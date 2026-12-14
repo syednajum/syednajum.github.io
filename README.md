@@ -1,25 +1,18 @@
-# Syed Najum Ul Hassan — Field Atlas
+# Syed Najum Ul Hassan — Portfolio
 
-A portfolio website with an original visual system: a field atlas that treats information like terrain. Built with semantic HTML, CSS, Canvas 2D, and vanilla JavaScript.
+A responsive, interactive portfolio built as a bespoke digital environment.
+
+## Publish
+The repository root should contain `index.html`, `assets/`, and `.github/`.
+This package deliberately contains `index.html` at its own root; extract it directly into the root of `syednajum.github.io`.
+
+## Features
+- Interactive canvas constellation background
+- Pixel reconstruction effect for the profile portrait
+- Project archive filters and pointer-responsive cards
+- Interactive capability map
+- Scroll progress, section reveals, and responsive navigation
+- CV download
 
 ## Local preview
-
-From this directory:
-
-```bash
-python3 -m http.server 8000
-```
-
-Open http://localhost:8000.
-
-## Deploy
-
-This repository is configured for GitHub Pages through GitHub Actions. Keep the files in the repository root and set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
-
-## Contents
-
-- `index.html` — portfolio content
-- `assets/css/site.css` — design system and responsive layout
-- `assets/js/site.js` — interactive cartography, filters, navigation, and reveals
-- `assets/img/najum-portrait.webp` — supplied portrait
-- `assets/Syed_Najum_Ul_Hassan_CV.pdf` — CV download
+Run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`.
